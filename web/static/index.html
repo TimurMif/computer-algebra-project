@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Умножение больших чисел</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317233A'/%3E%3Cpath d='M10 10l12 12M22 10L10 22' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="head">
+      <h1>Умножение больших чисел</h1>
+      <p class="lead">Введите два целых числа, выберите алгоритм и посмотрите, сколько времени он потратил.</p>
+    </header>
+
+    <form id="calc" class="calc" novalidate>
+      <div class="inputs">
+        <div class="field">
+          <div class="field-head">
+            <label for="a">Первое число</label>
+            <span class="count" id="a-count">0 знаков</span>
+          </div>
+          <textarea id="a" name="a" rows="4" spellcheck="false" autocomplete="off"
+                    aria-describedby="a-error numbers-hint"
+                    placeholder="123456789012345678901234567890"></textarea>
+          <p class="error" id="a-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="b">Второе число</label>
+            <span class="count" id="b-count">0 знаков</span>
+          </div>
+          <textarea id="b" name="b" rows="4" spellcheck="false" autocomplete="off"
+                    aria-describedby="b-error numbers-hint"
+                    placeholder="-987654321098765432109876543210"></textarea>
+          <p class="error" id="b-error" role="alert"></p>
+        </div>
+
+        <div class="random">
+          <label for="random-digits">Случайные числа по</label>
+          <input id="random-digits" type="number" min="1" value="500">
+          <span id="random-unit">знаков</span>
+          <button type="button" id="random-btn" class="btn btn-quiet">Подставить</button>
+        </div>
+        <p class="hint" id="numbers-hint">Пробелы и подчёркивания внутри числа игнорируются.</p>
+        <p class="note" id="size-note" role="status" hidden></p>
+      </div>
+
+      <fieldset class="methods">
+        <legend>Метод умножения</legend>
+        <div id="method-list"></div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" id="run" class="btn btn-primary">Умножить</button>
+        <button type="button" id="compare-btn" class="btn">Сравнить все методы</button>
+      </div>
+    </form>
+
+    <p id="global-error" class="banner" role="alert" hidden></p>
+    <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+
+    <section class="result" id="result" aria-labelledby="result-title" aria-busy="false">
+      <h2 id="result-title">Результат</h2>
+      <div class="result-grid">
+        <div class="tape is-empty" id="tape">
+          <div class="tape-scroll" id="tape-scroll" tabindex="0" role="region" aria-label="Произведение">
+            <pre id="tape-text">Здесь напечатается произведение.</pre>
+          </div>
+        </div>
+
+        <div class="readout">
+          <p class="empty" id="readout-empty">Время работы и параметры метода появятся после расчёта.</p>
+          <div id="readout-body" hidden>
+            <p class="time"><span id="time-value"></span><span class="time-unit" id="time-unit"></span></p>
+            <p class="time-note" id="time-note"></p>
+            <dl class="facts" id="facts"></dl>
+            <button type="button" id="copy" class="btn btn-quiet">Копировать результат</button>
+            <h3>Параметры метода</h3>
+            <dl class="facts" id="details"></dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="compare" id="compare" aria-labelledby="compare-title" hidden>
+      <h2 id="compare-title">Сравнение методов</h2>
+      <p class="compare-note" id="compare-note"></p>
+      <ul class="bars" id="bars"></ul>
+      <p class="scale-note">Полосы нарисованы в логарифмическом масштабе: на деле разница во времени больше, чем видно по длине.</p>
+    </section>
+  </main>
+</body>
+</html>
