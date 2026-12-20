@@ -30,5 +30,5 @@ ax.set_xticks(bits)
 ax.set_xticklabels(bits, rotation=90, fontsize=9)
 
 plt.tight_layout()
-plt.savefig("benchmark.png", dpi=150)
+plt.savefig("images/benchmark.png", dpi=150)
 plt.show()
