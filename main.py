@@ -113,7 +113,7 @@ def write_results(rows: list[tuple[int, list[float]]]) -> None:
 
 
 def main() -> int:
-    print("main.py: все методы на всех данных + сравнение времени (пункт 6)")
+    print("main.py: все методы на всех данных + сравнение времени")
     print(f"Данные детерминированы (seed={SEED}); повторов на пару: {REPEATS}, "
           f"берётся лучшее время")
     section_all_data()
